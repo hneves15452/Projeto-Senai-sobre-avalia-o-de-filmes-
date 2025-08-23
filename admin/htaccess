@@ -1,0 +1,11 @@
+# Redireciona tudo para login.php se não tiver sessão PHP
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Permite acessar login.php normalmente
+  RewriteCond %{REQUEST_URI} !login\.php$
+
+  # Se não houver cookie de sessão PHP, manda para login.php
+  RewriteCond %{HTTP_COOKIE} !PHPSESSID
+  RewriteRule ^(.*)$ login.php [R,L]
+</IfModule
